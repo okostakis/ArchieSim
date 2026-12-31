@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ηλεκτρονικό Τεστ: Ενότητα 1 - Ο Μάθιου μαθαίνει Ελληνικά</title>
+    <style>
+        :root {
+            --primary-color: #0d3b66;
+            --secondary-color: #0077b6;
+            --accent-color: #f4a261;
+            --success-color: #2a9d8f;
+            --danger-color: #e76f51;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #212529;
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+            color: var(--text-color);
+            padding: 20px 10px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 2px solid #cbd5e1;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .school-badge {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .student-info {
+            background-color: #f1f5f9;
+            padding: 20px;
+            margin: 20px;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .info-group {
+            flex: 1 1 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .info-group input {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color var(--transition-speed);
+        }
+
+        .info-group input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+        }
+
+        .section-card {
+            margin: 25px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            background-color: var(--card-bg);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background-color: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 18px 20px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-points {
+            font-size: 0.9rem;
+            background-color: #e0f2fe;
+            color: var(--secondary-color);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            padding: 20px;
+        }
+
+        .instruction {
+            font-style: italic;
+            color: #64748b;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .reading-text {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .reading-text h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Input styling */
+        .question-row {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background var(--transition-speed);
+        }
+
+        .question-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .q-num {
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 25px;
+        }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid #94a3b8;
+            padding: 4px 8px;
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            background-color: transparent;
+            width: 130px;
+            text-align: center;
+            outline: none;
+            transition: border-color var(--transition-speed);
+        }
+
+        .fill-input:focus {
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .fill-input.short {
+            width: 90px;
+        }
+
+        .fill-input.long {
+            width: 180px;
+        }
+
+        /* Options / Radio Grid */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+            padding-left: 25px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            font-size: 0.95rem;
+        }
+
+        .option-label:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .option-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary-color);
+        }
+
+        /* Select styling */
+        .select-input {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+            background-color: #ffffff;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Dialogue Box */
+        .dialogue-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .dialogue-line {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .speaker {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Writing Box */
+        .writing-textarea {
+            width: 100%;
+            height: 160px;
+            padding: 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            margin-top: 10px;
+            transition: border-color var(--transition-speed);
+        }
+
+        .writing-textarea:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+        }
+
+        /* Result formatting */
+        .feedback {
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-left: 10px;
+            display: none;
+        }
+
+        .feedback.correct {
+            color: var(--success-color);
+        }
+
+        .feedback.incorrect {
+            color: var(--danger-color);
+        }
+
+        .correct-answer {
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-left: 5px;
+            display: none;
+        }
+
+        .is-correct {
+            background-color: #f0fdf4 !important;
+            border-color: #bbf7d0 !important;
+        }
+
+        .is-incorrect {
+            background-color: #fef2f2 !important;
+            border-color: #fecaca !important;
+        }
+
+        /* Footer & Submit */
+        .submit-container {
+            text-align: center;
+            padding: 30px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            box-shadow: 0 4px 12px rgba(13, 59, 102, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 119, 182, 0.3);
+        }
+
+        /* Score Dashboard */
+        #dashboard {
+            display: none;
+            background: linear-gradient(135deg, #0d3b66 0%, #0077b6 100%);
+            color: #ffffff;
+            padding: 30px;
+            margin: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px auto;
+        }
+
+        .score-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .evaluation-text {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fef08a;
+        }
+
+        .breakdown {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .breakdown-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 8px;
+            min-width: 140px;
+        }
+
+        .breakdown-card h5 {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .breakdown-card p {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+            background-color: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .question-row { flex-direction: column; align-items: flex-start; }
+            .fill-input { width: 100%; text-align: left; }
+            .btn-submit { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="school-badge">ARCHIMEDEAN SCHOOLS • ANTONIS STERGIOU</div>
+        <h1>Ο Μάθιου μαθαίνει Ελληνικά</h1>
+        <p>Κριτήριο Αξιολόγησης: Ενότητα 1 (A1+ Level)</p>
+    </header>
+
+    <!-- Στοιχεία Μαθητή -->
+    <div class="student-info">
+        <div class="info-group">
+            <label for="student-name">Όνομα / Name:</label>
+            <input type="text" id="student-name" placeholder="Π.χ. Μάθιου" required>
+        </div>
+        <div class="info-group">
+            <label for="student-surname">Επίθετο / Surname:</label>
+            <input type="text" id="student-surname" placeholder="Π.χ. Ξοψέρ" required>
+        </div>
+        <div class="info-group">
+            <label for="student-class">Τάξη / Class:</label>
+            <input type="text" id="student-class" value="7η Τάξη" required>
+        </div>
+        <div class="info-group">
+            <label for="test-date">Ημερομηνία / Date:</label>
+            <input type="date" id="test-date" required>
+        </div>
+    </div>
+
+    <!-- Dashboard Αποτελεσμάτων (Κρυφό μέχρι την υποβολή) -->
+    <div id="dashboard">
+        <div class="evaluation-text" id="evaluation-msg">Καλή Προσπάθεια!</div>
+        <div class="score-circle">
+            <div class="score-num" id="total-score">0</div>
+            <div class="score-label">Βαθμός / 100</div>
+        </div>
+        <p id="evaluation-detail">Συμπληρώστε όλες τις ασκήσεις και ελέγξτε τις απαντήσεις σας.</p>
+        
+        <div class="breakdown">
+            <div class="breakdown-card">
+                <h5>Εργασία 1</h5>
+                <p id="e1-score">0 / 20</p>
+            </div>
+            <div class="breakdown-card">
+                <h5>Εργασία 2 & 3</h5>
+                <p id="e2-score">0 / 20</p>
+            </div>
+            <div class="breakdown-card">
+                <h5>Εργασία 4</h5>
+                <p id="e3-score">0 / 20</p>
+            </div>
+            <div class="breakdown-card">
+                <h5>Exit Tickets</h5>
+                <p id="e4-score">0 / 30</p>
+            </div>
+            <div class="breakdown-card">
+                <h5>Γραπτός Λόγος</h5>
+                <p id="e5-score">0 / 10</p>
+            </div>
+        </div>
+    </div>
+
+    <form id="test-form">
+
+        <!-- ΕΡΓΑΣΙΑ 1: Λεξιλόγιο & Γραμματική -->
+        <div class="section-card">
+            <div class="section-header">
+                <span>Εργασία 1: Λεξιλόγιο & Γραμματική</span>
+                <span class="section-points">20 x 1 = 20 Μονάδες</span>
+            </div>
+            <div class="section-content">
+                <div class="instruction">Γράψε τις λέξεις που λείπουν (Συμπλήρωσε τα κενά):</div>
+
+                <!-- 1 -->
+                <div class="question-row">
+                    <span class="q-num">1.</span>
+                    <span>- Πώς είσαι, Μάθιου; - Πολύ</span>
+                    <input type="text" class="fill-input short" data-ans="καλά" placeholder="κ...">
+                    <span>. Ευχαριστώ. Εσύ;</span>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- 2 -->
+                <div class="question-row">
+                    <span class="q-num">2.</span>
+                    <span>- Πώς σε λένε; - Με</span>
+                    <input type="text" class="fill-input short" data-ans="λένε" placeholder="λ...">
+                    <span>Αντρές.</span>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- 3 -->
+                <div class="question-row">
+                    <span class="q-num">3.</span>
+                    <span>- Τι κάνεις, Έρικ; - Δεν είμαι πολύ καλά. Είμαι</span>
+                    <input type="text" class="fill-input short" data-ans="χάλια" placeholder="χ...">
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- 4 -->
+                <div class="question-row">
+                    <span class="q-num">4.</span>
+                    <span>- Ο δάσκαλος των Ελληνικών σου είναι ο κύριος Κουρτίδης; -</span>
+                    <input type="text" class="fill-input short" data-ans="Ναι" placeholder="Ν...">
+                    <span>, είναι!</span>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- 5 -->
+                <div class="question-row">
+                    <span class="q-num">5.</span>
+                    <span>- Το σχολείο σου είναι στο Orlando; - Όχι,</span>
+                    <input type="text" class="fill-input short" data-ans="δεν" placeholder="δ...">
+                    <span>είναι.</span>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- 6 -->
+                <div class="question-row">
+                    <span class="q-num">6.</span>
+                    <span>Όταν βλέπω τον Νίκο στο σχολείο, λέω:</span>
+                    <input type="text" class="fill-input short" data-ans="Γεια" placeholder="Γ...">
+                    <span>σου, Νίκο!</span>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- 7 -->
+                <div class="question-row">
+                    <span class="q-num">7.</span>
+                    <span>Όταν βλέπω τον κύριο Δημόπουλο στις 11:00 το πρωί, λέω:</span>
+                    <input type="text" class="fill-input long" data-ans="Καλημέρα" placeholder="Κ...">
+                    <span>, κύριε Δημόπουλε.</span>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- 8-17: Ρήμα είμαι -->
+                <div class="instruction" style="margin-top: 15px;">Συμπλήρωσε τον κατάλληλο τύπο του ρήματος <strong>«είμαι»</strong>:</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                    <div class="question-row">
+                        <span class="q-num">8.</span> <span>Εγώ</span>
+                        <input type="text" class="fill-input short" data-ans="είμαι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">9.</span> <span>Εμείς</span>
+                        <input type="text" class="fill-input short" data-ans="είμαστε" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">10.</span> <span>Εσύ</span>
+                        <input type="text" class="fill-input short" data-ans="είσαι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">11.</span> <span>Εσείς</span>
+                        <input type="text" class="fill-input short" data-ans="είστε" data-alt="είσαστε" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">12.</span> <span>Αυτό</span>
+                        <input type="text" class="fill-input short" data-ans="είναι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">13.</span> <span>Αυτά</span>
+                        <input type="text" class="fill-input short" data-ans="είναι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">14.</span> <span>Αυτός</span>
+                        <input type="text" class="fill-input short" data-ans="είναι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">15.</span> <span>Αυτές</span>
+                        <input type="text" class="fill-input short" data-ans="είναι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">16.</span> <span>Αυτή</span>
+                        <input type="text" class="fill-input short" data-ans="είναι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                    <div class="question-row">
+                        <span class="q-num">17.</span> <span>Αυτοί</span>
+                        <input type="text" class="fill-input short" data-ans="είναι" placeholder="..."><span class="feedback"></span><span class="correct-answer"></span>
+                    </div>
+                </div>
+
+                <!-- 18-20: Γένος -->
+                <div class="instruction" style="margin-top: 15px;">Επίλεξε το σωστό γραμματικό γένος (Αρσενικό / Θηλυκό / Ουδέτερο):</div>
+                <div class="question-row">
+                    <span class="q-num">18.</span>
+                    <span>«η Ισαβέλλα» είναι γένος:</span>
+                    <select class="select-input" data-ans="θηλυκό">
+                        <option value="">-- διάλεξε --</option>
+                        <option value="αρσενικό">αρσενικό (♂)</option>
+                        <option value="θηλυκό">θηλυκό (♀)</option>
+                        <option value="ουδέτερο">ουδέτερο (⚲)</option>
+                    </select>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+                <div class="question-row">
+                    <span class="q-num">19.</span>
+                    <span>«το μολύβι» είναι γένος:</span>
+                    <select class="select-input" data-ans="ουδέτερο">
+                        <option value="">-- διάλεξε --</option>
+                        <option value="αρσενικό">αρσενικό (♂)</option>
+                        <option value="θηλυκό">θηλυκό (♀)</option>
+                        <option value="ουδέτερο">ουδέτερο (⚲)</option>
+                    </select>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+                <div class="question-row">
+                    <span class="q-num">20.</span>
+                    <span>«ο Βίκτωρας» είναι γένος:</span>
+                    <select class="select-input" data-ans="αρσενικό">
+                        <option value="">-- διάλεξε --</option>
+                        <option value="αρσενικό">αρσενικό (♂)</option>
+                        <option value="θηλυκό">θηλυκό (♀)</option>
+                        <option value="ουδέτερο">ουδέτερο (⚲)</option>
+                    </select>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ΕΡΓΑΣΙΑ 2 & 3: Κατανόηση Γραπτού Λόγου -->
+        <div class="section-card">
+            <div class="section-header">
+                <span>Εργασία 2 & 3: Κατανόηση Γραπτού Λόγου</span>
+                <span class="section-points">4 x 5 = 20 Μονάδες</span>
+            </div>
+            <div class="section-content">
+                <div class="reading-text">
+                    <h4>Κείμενο: Ο Θάνος και το σχολείο του</h4>
+                    <p>Με λένε Θάνο και είμαι από την Ελλάδα. Είμαι 15 χρονών. Πηγαίνω στο σχολείο και το απόγευμα διαβάζω στο σπίτι. Στο σχολείο μου έχω πολλούς φίλους και σήμερα μίλησα και με έναν νέο συμμαθητή, τον Παύλο.</p>
+                    <p>Ο δάσκαλός μου στο μάθημα των Ελληνικών λέγεται κύριος Σταύρος Παπαδόπουλος. Είμαι πολύ χαρούμενος, όταν τα πάω καλά στα τεστ και στα κουίζ, αλλά είμαι χάλια, όταν δεν παίρνω καλό βαθμό.</p>
+                    <p>Το σαββατοκύριακο δεν διαβάζω πολύ, αλλά παίζω με τους φίλους μου στο πάρκο. Έχω φίλους και από άλλα σχολεία. Πολλές φορές πάω βόλτα στη θάλασσα και με τον σκύλο μου, τον Μαξ. Όλοι οι δάσκαλοι στο σχολείο μας είναι καλοί και μας λένε ότι πρέπει να διαβάζουμε και να προσέχουμε στο μάθημα. Και εγώ και οι φίλοι μου είμαστε καλοί μαθητές και οι δάσκαλοι μας αγαπούν.</p>
+                </div>
+
+                <div class="instruction">Απάντησε στις ερωτήσεις με βάση το κείμενο:</div>
+
+                <!-- Q1 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start;">
+                    <span class="q-num">1. Ο Παύλος είναι ένας καινούριος συμμαθητής του Θάνου.</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="rc-q1" value="Σωστό"> Σωστό</label>
+                        <label class="option-label"><input type="radio" name="rc-q1" value="Λάθος"> Λάθος</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- Q2 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">2. Πώς αισθάνεται ο Θάνος όταν παίρνει καλό βαθμό στα τεστ;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="rc-q2" value="Α"> α. Είμαι πολύ χαρούμενος</label>
+                        <label class="option-label"><input type="radio" name="rc-q2" value="Β"> β. Είμαι χάλια</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- Q3 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">3. Τι κάνει ο Θάνος το σαββατοκύριακο;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="rc-q3" value="Α"> α. Παίζει στο πάρκο και διαβάζει πολύ</label>
+                        <label class="option-label"><input type="radio" name="rc-q3" value="Β"> β. Συναντάει τους φίλους του στο πάρκο</label>
+                        <label class="option-label"><input type="radio" name="rc-q3" value="Γ"> γ. Πάει βόλτα με τους φίλους του στη θάλασσα</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- Q4 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">4. Ο Θάνος και οι φίλοι του:</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="rc-q4" value="Α"> α. Πηγαίνουν βόλτα με τον Μαξ στη θάλασσα</label>
+                        <label class="option-label"><input type="radio" name="rc-q4" value="Β"> β. Έχουν καλούς δασκάλους στο σχολείο που τους αγαπούν</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ΕΡΓΑΣΙΑ 4: Κατανόηση Προφορικού Λόγου -->
+        <div class="section-card">
+            <div class="section-header">
+                <span>Εργασία 4: Κατανόηση Προφορικού Λόγου (Διάλογος)</span>
+                <span class="section-points">10 x 2 = 20 Μονάδες</span>
+            </div>
+            <div class="section-content">
+                <div class="instruction">Συμπλήρωσε τις λέξεις που λείπουν από τον διάλογο:</div>
+
+                <div class="dialogue-box">
+                    <div class="dialogue-line">
+                        <span class="speaker">Μάθιου:</span> Γεια σας, παιδιά. Σήμερα στην 
+                        <span class="q-num">1.</span> <input type="text" class="fill-input short" data-ans="τάξη" placeholder="τ..."> 
+                        μας έχουμε έναν νέο μαθητή από την 
+                        <span class="q-num">2.</span> <input type="text" class="fill-input short" data-ans="Ελλάδα" placeholder="Ε...">. 
+                        Καλώς ήρθες στο σχολείο μας! Καλώς ήρθες στην Αρχιμήδειο Ακαδημία. 
+                        <span class="q-num">3.</span> <input type="text" class="fill-input short" data-ans="Πώς" placeholder="Π..."> 
+                        σε λένε;
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="speaker">Νέος μαθητής (Πέτρος):</span> Με λένε Πέτρο και είμαι πολύ χαρούμενος που ήρθα σ' 
+                        <span class="q-num">4.</span> <input type="text" class="fill-input short" data-ans="αυτό" placeholder="α..."> 
+                        το σχολείο!
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="speaker">Μάθιου:</span> Ωραία, Πέτρο! 
+                        <span class="q-num">5.</span> <input type="text" class="fill-input short" data-ans="Έχεις" placeholder="Έ..."> 
+                        φίλους στο σχολείο μας;
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="speaker">Νέος μαθητής (Πέτρος):</span> Όχι, δεν έχω φίλους ακόμα σ' αυτό το σχολείο. Ο φίλος μου ο Χρήστος 
+                        <span class="q-num">6.</span> <input type="text" class="fill-input short" data-ans="πάει" placeholder="π..."> 
+                        σε άλλο σχολείο.
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="speaker">Μάθιου:</span> 
+                        <span class="q-num">7.</span> <input type="text" class="fill-input short" data-ans="Εντάξει" placeholder="Ε...">, 
+                        Πέτρο. Τώρα έχεις πολλούς 
+                        <span class="q-num">8.</span> <input type="text" class="fill-input short" data-ans="νέους" placeholder="ν..."> 
+                        φίλους! Εμείς 
+                        <span class="q-num">9.</span> <input type="text" class="fill-input short" data-ans="είμαστε" placeholder="εί..."> 
+                        οι νέοι σου φίλοι!
+                    </div>
+
+                    <div class="dialogue-line">
+                        <span class="speaker">Νέος μαθητής (Πέτρος):</span> Σε ευχαριστώ πολύ, Μάθιου! Σας ευχαριστώ πολύ, 
+                        <span class="q-num">10.</span> <input type="text" class="fill-input short" data-ans="παιδιά" placeholder="π...">!
+                    </div>
+                </div>
+                <div style="text-align: right;"><span class="feedback" id="dialogue-feedback"></span></div>
+            </div>
+        </div>
+
+        <!-- EXIT TICKET: Γραμματική, Ορθογραφία & Σύνταξη -->
+        <div class="section-card">
+            <div class="section-header">
+                <span>Exit Ticket: Γραμματική, Ορθογραφία & Σύνταξη</span>
+                <span class="section-points">10 x 3 = 30 Μονάδες</span>
+            </div>
+            <div class="section-content">
+                <div class="instruction">Κύκλωσε / Επίλεξε τη σωστή απάντηση:</div>
+
+                <!-- ET Q1 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start;">
+                    <span class="q-num">1. Ποια είναι η ορθογραφικά σωστή λέξη;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q1" value="A"> α. για σου</label>
+                        <label class="option-label"><input type="radio" name="et-q1" value="B"> β. γειας σου</label>
+                        <label class="option-label"><input type="radio" name="et-q1" value="C"> γ. γεια σου</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q2 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">2. Ποια είναι η ορθογραφικά σωστή λέξη;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q2" value="A"> α. είσε</label>
+                        <label class="option-label"><input type="radio" name="et-q2" value="B"> β. είσαι</label>
+                        <label class="option-label"><input type="radio" name="et-q2" value="C"> γ. ίσαι</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q3 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">3. Ποια είναι η γραμματικά σωστή πρόταση;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q3" value="A"> α. Εσείς είμαστε φίλοι</label>
+                        <label class="option-label"><input type="radio" name="et-q3" value="B"> β. Εμείς είσαστε φίλοι</label>
+                        <label class="option-label"><input type="radio" name="et-q3" value="C"> γ. Αυτές είναι φίλες</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q4 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">4. Ποιο είναι το συνώνυμο της λέξης: «καληνύχτα»;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q4" value="A"> α. νύχτα</label>
+                        <label class="option-label"><input type="radio" name="et-q4" value="B"> β. καλό βράδυ</label>
+                        <label class="option-label"><input type="radio" name="et-q4" value="C"> γ. τα λέμε</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q5 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">5. Ποιο είναι το αντώνυμο (αντίθετο) της λέξης: «καληνύχτα»;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q5" value="A"> α. γεια χαρά</label>
+                        <label class="option-label"><input type="radio" name="et-q5" value="B"> β. καλησπέρα</label>
+                        <label class="option-label"><input type="radio" name="et-q5" value="C"> γ. καλημέρα</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q6 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">6. Ποια είναι η συντακτικά σωστή πρόταση;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q6" value="A"> α. Από Ελλάδα την είμαι</label>
+                        <label class="option-label"><input type="radio" name="et-q6" value="B"> β. Είμαι από την Ελλάδα</label>
+                        <label class="option-label"><input type="radio" name="et-q6" value="C"> γ. Την από Ελλάδα είμαι</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q7 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">7. Ποια είναι η ελληνική ρίζα της λέξης «egoism»;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q7" value="A"> α. μέγας</label>
+                        <label class="option-label"><input type="radio" name="et-q7" value="B"> β. γόης</label>
+                        <label class="option-label"><input type="radio" name="et-q7" value="C"> γ. εγώ</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q8 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">8. «η Ισαβέλλα» είναι:</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q8" value="A"> α. γένος αρσενικό</label>
+                        <label class="option-label"><input type="radio" name="et-q8" value="B"> β. γένος θηλυκό</label>
+                        <label class="option-label"><input type="radio" name="et-q8" value="C"> γ. γένος ουδέτερο</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q9 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">9. Ποια είναι η κατηγορία (υπερώνυμο) της λέξης «καλημέρα»;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q9" value="A"> α. παιδιά</label>
+                        <label class="option-label"><input type="radio" name="et-q9" value="B"> β. χαιρετισμοί</label>
+                        <label class="option-label"><input type="radio" name="et-q9" value="C"> γ. ονόματα</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+
+                <!-- ET Q10 -->
+                <div class="question-row" style="flex-direction: column; align-items: flex-start; margin-top: 15px;">
+                    <span class="q-num">10. Ο κύριος Διδασκάλου διδάσκει Ελληνικά στην τάξη του Μάθιου, της Ελένης και του Γιάννη. Τι είναι ο Μάθιου;</span>
+                    <div class="options-group">
+                        <label class="option-label"><input type="radio" name="et-q10" value="A"> α. είναι δάσκαλος του κυρίου Διδασκάλου</label>
+                        <label class="option-label"><input type="radio" name="et-q10" value="B"> β. είναι συμμαθητής της Ελένης και του Γιάννη</label>
+                        <label class="option-label"><input type="radio" name="et-q10" value="C"> γ. διδάσκει Ελληνικά</label>
+                    </div>
+                    <span class="feedback"></span><span class="correct-answer"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ΕΡΓΑΣΙΑ 6: Παραγωγή Γραπτού Λόγου -->
+        <div class="section-card">
+            <div class="section-header">
+                <span>Εργασία 6: Παραγωγή Γραπτού Λόγου</span>
+                <span class="section-points">10 Μονάδες</span>
+            </div>
+            <div class="section-content">
+                <div class="instruction">Γράψε ένα ηλεκτρονικό μήνυμα (email) ή γράμμα σε έναν φίλο σου για σένα. Γράψε σε ποια τάξη είσαι, σε ποιο σχολείο πηγαίνεις, ποιο είναι το επίθετό σου και ποιο είναι το όνομά σου (περίπου 25-40 λέξεις):</div>
+                
+                <textarea id="writing-area" class="writing-textarea" placeholder="Π.χ. Γεια σου, φίλε μου! Με λένε Μάθιου Ξοψέρ..."></textarea>
+                <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.85rem; color: #64748b;">
+                    <span id="char-count">Λέξεις: 0</span>
+                    <span>Κριτήρια: Όνομα, Επίθετο, Τάξη, Σχολείο</span>
+                </div>
+                <span class="feedback" id="writing-feedback"></span>
+            </div>
+        </div>
+
+        <!-- Υποβολή -->
+        <div class="submit-container">
+            <button type="submit" class="btn-submit">Υποβολή & Βαθμολόγηση / Submit Test</button>
+        </div>
+    </form>
+
+    <footer>
+        <p>© Archimedean Schools • Antonis Stergiou — Mathew is Learning Greek</p>
+    </footer>
+</div>
+
+<script>
+    document.getElementById('test-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let e1_score = 0;
+        let e2_score = 0;
+        let e3_score = 0;
+        let e4_score = 0;
+        let e5_score = 0;
+
+        // Reset feedback
+        document.querySelectorAll('.feedback').forEach(f => {
+            f.style.display = 'none';
+            f.className = 'feedback';
+            f.textContent = '';
+        });
+        document.querySelectorAll('.correct-answer').forEach(ca => {
+            ca.style.display = 'none';
+            ca.textContent = '';
+        });
+        document.querySelectorAll('.question-row, .option-label').forEach(el => {
+            el.classList.remove('is-correct', 'is-incorrect');
+        });
+
+        // 1. Εργασία 1: Fill-in / Select (20 questions)
+        const e1_elements = document.querySelectorAll('.section-card:nth-of-type(1) .fill-input, .section-card:nth-of-type(1) .select-input');
+        e1_elements.forEach(input => {
+            const userVal = input.value.trim().toLowerCase();
+            const correctAns = input.getAttribute('data-ans').toLowerCase();
+            const altAns = input.getAttribute('data-alt') ? input.getAttribute('data-alt').toLowerCase() : '';
+            const feedbackSpan = input.nextElementSibling;
+
+            if (userVal === correctAns || (altAns && userVal === altAns)) {
+                e1_score += 1;
+                input.classList.add('is-correct');
+            } else {
+                input.classList.add('is-incorrect');
+                if (feedbackSpan && feedbackSpan.classList.contains('feedback')) {
+                    feedbackSpan.textContent = ` ✗ (Σωστό: ${input.getAttribute('data-ans')})`;
+                    feedbackSpan.classList.add('incorrect');
+                    feedbackSpan.style.display = 'inline';
+                }
+            }
+        });
+
+        // 2. Εργασία 2 & 3: Κατανόηση Γραπτού Λόγου (4 questions x 5 pts)
+        const rc_answers = {
+            'rc-q1': 'Σωστό',
+            'rc-q2': 'Α',
+            'rc-q3': 'Β',
+            'rc-q4': 'Β'
+        };
+        for (const [qName, correctVal] of Object.entries(rc_answers)) {
+            const checkedRadio = document.querySelector(`input[name="${qName}"]:checked`);
+            const parentRow = document.querySelector(`input[name="${qName}"]`).closest('.question-row');
+            const feedbackSpan = parentRow.querySelector('.feedback');
+
+            if (checkedRadio && checkedRadio.value === correctVal) {
+                e2_score += 5;
+                checkedRadio.closest('.option-label').classList.add('is-correct');
+            } else {
+                if (checkedRadio) {
+                    checkedRadio.closest('.option-label').classList.add('is-incorrect');
+                }
+                if (feedbackSpan) {
+                    feedbackSpan.textContent = ` ✗ (Σωστή απάντηση: ${correctVal === 'Σωστό' ? 'Σωστό' : correctVal.toLowerCase()})`;
+                    feedbackSpan.classList.add('incorrect');
+                    feedbackSpan.style.display = 'inline';
+                }
+            }
+        }
+
+        // 3. Εργασία 4: Κατανόηση Προφορικού Λόγου (10 dialogue gaps x 2 pts)
+        const dialogue_inputs = document.querySelectorAll('.dialogue-box .fill-input');
+        dialogue_inputs.forEach(input => {
+            const userVal = input.value.trim().toLowerCase();
+            const correctAns = input.getAttribute('data-ans').toLowerCase();
+            
+            if (userVal === correctAns) {
+                e3_score += 2;
+                input.classList.add('is-correct');
+            } else {
+                input.classList.add('is-incorrect');
+                const feedbackSpan = document.getElementById('dialogue-feedback');
+                feedbackSpan.textContent = 'Υπάρχουν κενά με λάθος απαντήσεις.';
+                feedbackSpan.classList.add('incorrect');
+                feedbackSpan.style.display = 'inline';
+            }
+        });
+
+        // 4. Exit Ticket: 10 questions x 3 pts
+        const et_answers = {
+            'et-q1': 'C',
+            'et-q2': 'B',
+            'et-q3': 'C',
+            'et-q4': 'B',
+            'et-q5': 'C',
+            'et-q6': 'B',
+            'et-q7': 'C',
+            'et-q8': 'B',
+            'et-q9': 'B',
+            'et-q10': 'B'
+        };
+        for (const [qName, correctVal] of Object.entries(et_answers)) {
+            const checkedRadio = document.querySelector(`input[name="${qName}"]:checked`);
+            const parentRow = document.querySelector(`input[name="${qName}"]`).closest('.question-row');
+            const feedbackSpan = parentRow.querySelector('.feedback');
+
+            if (checkedRadio && checkedRadio.value === correctVal) {
+                e4_score += 3;
+                checkedRadio.closest('.option-label').classList.add('is-correct');
+            } else {
+                if (checkedRadio) {
+                    checkedRadio.closest('.option-label').classList.add('is-incorrect');
+                }
+                if (feedbackSpan) {
+                    feedbackSpan.textContent = ` ✗ (Σωστό: ${correctVal})`;
+                    feedbackSpan.classList.add('incorrect');
+                    feedbackSpan.style.display = 'inline';
+                }
+            }
+        }
+
+        // 5. Εργασία 6: Παραγωγή Γραπτού Λόγου (10 pts)
+        const writingText = document.getElementById('writing-area').value.trim();
+        const wordCount = writingText.split(/\s+/).filter(w => w.length > 0).length;
+        const writingFeedback = document.getElementById('writing-feedback');
+        
+        if (wordCount >= 15) {
+            e5_score = 10;
+            writingFeedback.textContent = '✓ Ολοκληρώθηκε με επιτυχία!';
+            writingFeedback.classList.add('correct');
+            writingFeedback.style.display = 'inline';
+        } else if (wordCount > 0) {
+            e5_score = 5;
+            writingFeedback.textContent = '⚠ Πολύ σύντομο κείμενο (χρειάζεται τουλάχιστον 15-20 λέξεις).';
+            writingFeedback.classList.add('incorrect');
+            writingFeedback.style.display = 'inline';
+        } else {
+            e5_score = 0;
+            writingFeedback.textContent = '✗ Δεν συμπληρώθηκε κείμενο.';
+            writingFeedback.classList.add('incorrect');
+            writingFeedback.style.display = 'inline';
+        }
+
+        // Συνολικός Βαθμός
+        const total = e1_score + e2_score + e3_score + e4_score + e5_score;
+
+        // Display dashboard
+        document.getElementById('total-score').textContent = total;
+        document.getElementById('e1-score').textContent = `${e1_score} / 20`;
+        document.getElementById('e2-score').textContent = `${e2_score} / 20`;
+        document.getElementById('e3-score').textContent = `${e3_score} / 20`;
+        document.getElementById('e4-score').textContent = `${e4_score} / 30`;
+        document.getElementById('e5-score').textContent = `${e5_score} / 10`;
+
+        let evalMsg = '';
+        let evalDetail = '';
+        if (total >= 90) {
+            evalMsg = 'Άριστα! (Independent Level)';
+            evalDetail = 'Συγχαρητήρια! Έχεις εξαιρετική κατανόηση της 1ης Ενότητας!';
+        } else if (total >= 80) {
+            evalMsg = 'Πολύ Καλά! (Instructional Level)';
+            evalDetail = 'Πολύ καλή προσπάθεια! Μερικά μικρά λάθη, συνέχισε τη μελέτη!';
+        } else {
+            evalMsg = 'Χρειάζεται Προσπάθεια (Need Practice)';
+            evalDetail = 'Κάνε επανάληψη στο λεξιλόγιο και τη γραμματική της 1ης Ενότητας.';
+        }
+        document.getElementById('evaluation-msg').textContent = evalMsg;
+        document.getElementById('evaluation-detail').textContent = evalDetail;
+
+        document.getElementById('dashboard').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('dashboard').offsetTop - 20, behavior: 'smooth' });
+    });
+
+    // Word counter for writing area
+    document.getElementById('writing-area').addEventListener('input', function() {
+        const text = this.value.trim();
+        const wordCount = text ? text.split(/\s+/).filter(w => w.length > 0).length : 0;
+        document.getElementById('char-count').textContent = `Λέξεις: ${wordCount}`;
+    });
+
+    // Set today's date automatically
+    document.getElementById('test-date').valueAsDate = new Date();
+</script>
+
+</body>
+</html>
